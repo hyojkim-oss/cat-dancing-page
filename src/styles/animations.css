@@ -1,0 +1,100 @@
+/* ===== 춤추는 고양이 애니메이션 정의 ===== */
+
+/* 몸 전체: 좌우 흔들기 + 점프 */
+@keyframes dance-bounce {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); }
+  15%  { transform: translateY(-6px) rotate(-6deg) scale(1.02); }
+  30%  { transform: translateY(-22px) rotate(0deg) scale(1.05); }
+  45%  { transform: translateY(-6px) rotate(6deg) scale(1.02); }
+  60%  { transform: translateY(0) rotate(0deg) scale(1); }
+  75%  { transform: translateY(-10px) rotate(-4deg) scale(1.03); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+/* 꼬리 살랑살랑 */
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-14deg); }
+}
+
+/* 앞발 번갈아 흔들기 */
+@keyframes paw-left {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-10px) rotate(-15deg); }
+}
+@keyframes paw-right {
+  0%, 100% { transform: translateY(-10px) rotate(15deg); }
+  50%      { transform: translateY(0) rotate(0deg); }
+}
+
+/* 무대 조명 회전 */
+@keyframes stage-glow {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 배경 음표 떠오르기 */
+@keyframes float-note {
+  0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translateY(-160px) scale(1.2); opacity: 0; }
+}
+
+/* ===== 애니메이션 적용 클래스 (GPU 가속: transform/opacity 사용) ===== */
+.is-dancing .cat-svg {
+  animation: dance-bounce 1s ease-in-out infinite;
+  will-change: transform;
+}
+
+.is-dancing .cat-tail {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: tail-wag 0.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.is-dancing .cat-paw-left {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: paw-left 0.5s ease-in-out infinite;
+}
+
+.is-dancing .cat-paw-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: paw-right 0.5s ease-in-out infinite;
+}
+
+.is-dancing .stage-glow {
+  animation: stage-glow 8s linear infinite;
+}
+
+.is-dancing .music-note {
+  animation: float-note 2.4s ease-in infinite;
+}
+
+/* 정지 상태에서는 음표 숨김 */
+.music-note { opacity: 0; }
+
+/* 속도 조절: data-speed 에 따라 재생 속도 변경 */
+.speed-slow.is-dancing .cat-svg { animation-duration: 1.6s; }
+.speed-slow.is-dancing .cat-tail { animation-duration: 1s; }
+.speed-slow.is-dancing .cat-paw-left,
+.speed-slow.is-dancing .cat-paw-right { animation-duration: 0.8s; }
+
+.speed-fast.is-dancing .cat-svg { animation-duration: 0.55s; }
+.speed-fast.is-dancing .cat-tail { animation-duration: 0.33s; }
+.speed-fast.is-dancing .cat-paw-left,
+.speed-fast.is-dancing .cat-paw-right { animation-duration: 0.28s; }
+
+/* 접근성: 모션 최소화 선호 시 애니메이션 완화 */
+@media (prefers-reduced-motion: reduce) {
+  .is-dancing .cat-svg,
+  .is-dancing .cat-tail,
+  .is-dancing .cat-paw-left,
+  .is-dancing .cat-paw-right,
+  .is-dancing .stage-glow,
+  .is-dancing .music-note {
+    animation-duration: 3s !important;
+  }
+}

@@ -1,0 +1,66 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.btn {
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e1b4b;
+  background: #e0e7ff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #4a2c00;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
+}
+
+.btn-primary.is-active {
+  background: linear-gradient(135deg, #f472b6, #ec4899);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(236, 72, 153, 0.45);
+}
+
+.speed-group {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.btn-speed {
+  background: transparent;
+  color: #c7d2fe;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.btn-speed.is-active {
+  background: #c7d2fe;
+  color: #1e1b4b;
+}
+
+@media (max-width: 480px) {
+  .controls {
+    flex-direction: column;
+    margin-top: 4rem;
+  }
+}
